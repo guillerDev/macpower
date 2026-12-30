@@ -23,7 +23,10 @@ jobs:
     runs-on: xcode-27
     env:
       TAG: ${{ github.event.inputs.tag || github.ref_name }}
-      # PAT with write access to <owner>/homebrew-tap. Optional: if unset, the
+      # The tap lives in the hesperialabs organization (shared with MacThermal),
+      # not under this repository's owner.
+      TAP_REPO: hesperialabs/homebrew-tap
+      # PAT with write access to TAP_REPO. Optional: if unset, the
       # cask-bump step is skipped and you update the cask by hand.
       TAP_TOKEN: ${{ secrets.TAP_GITHUB_TOKEN }}
     steps:
@@ -71,7 +74,7 @@ jobs:
           ### Install (Homebrew tap)
 
           ```sh
-          brew install --cask ${{ github.repository_owner }}/tap/macpower
+          brew install --cask hesperialabs/tap/macpower
           ```
 
           ### Cask values for this release
@@ -96,13 +99,13 @@ jobs:
             --title "${TAG}" \
             --notes-file notes.md
 
-      # Auto-bump the cask in <owner>/homebrew-tap so you never edit a sha256 by
+      # Auto-bump the cask in TAP_REPO so you never edit a sha256 by
       # hand. Runs only when the TAP_GITHUB_TOKEN secret is set; the default
       # GITHUB_TOKEN can't push to a different repository.
       - name: Sync cask to homebrew-tap
         if: ${{ env.TAP_TOKEN != '' }}
         run: |
-          git clone "https://x-access-token:${TAP_TOKEN}@github.com/${GITHUB_REPOSITORY_OWNER}/homebrew-tap.git" tap
+          git clone "https://x-access-token:${TAP_TOKEN}@github.com/${TAP_REPO}.git" tap
           cd tap
           mkdir -p Casks
 
