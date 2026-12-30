@@ -78,14 +78,14 @@ The workflow then builds `dist/MacPower.app`, zips it as `MacPower-v1.0.0.zip`,
 computes its `sha256`, and creates the GitHub Release with install instructions.
 You can also trigger it manually from the **Actions** tab (workflow_dispatch).
 
-**Homebrew (optional).** Distribute via a personal tap:
+**Homebrew (optional).** Distributed through the hesperialabs tap:
 
 ```bash
-brew install --cask <owner>/tap/macpower
+brew install --cask hesperialabs/tap/macpower
 ```
 
-One-time setup — create an (empty) `homebrew-tap` repo and add a
-`TAP_GITHUB_TOKEN` secret. The first release then auto-creates the cask in the
+One-time setup — add a `TAP_GITHUB_TOKEN` secret with write access to
+`hesperialabs/homebrew-tap`. The first release then auto-creates the cask in the
 tap from [`packaging/homebrew/macpower.rb`](packaging/homebrew/macpower.rb) and
 bumps its `version`/`sha256` on every release.
 

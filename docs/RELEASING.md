@@ -6,10 +6,10 @@ the Homebrew cask.
 
 ## One-time setup
 
-1. **Create a tap repo** named `homebrew-tap` under your account/org (it can be
-   empty).
-2. *(Optional, for auto-bump)* Create a Personal Access Token with write access
-   to `homebrew-tap` and add it to this repo's secrets as **`TAP_GITHUB_TOKEN`**.
+1. **The tap** is `hesperialabs/homebrew-tap`, shared with MacThermal. The
+   release workflow names it in `TAP_REPO`.
+2. *(Optional, for auto-bump)* Create a fine-grained token with hesperialabs as
+   resource owner and **Contents** read/write on `homebrew-tap`, and add it to this repo's secrets as **`TAP_GITHUB_TOKEN`**.
    If you skip this, the workflow still cuts the release; you just update the
    cask's `version`/`sha256` by hand from the release notes.
 
